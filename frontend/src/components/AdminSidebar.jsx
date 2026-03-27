@@ -2,21 +2,17 @@ import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BarChart3,
+  Bell,
   Car,
   LayoutDashboard,
   Menu,
   PanelLeftClose,
   PlusCircle,
+  Shield,
   X,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
-
-const items = [
-  { to: '/admin/dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
-  { to: '/admin/cars', label: 'Mes voitures', icon: Car },
-  { to: '/admin/add-car', label: 'Ajouter une voiture', icon: PlusCircle },
-  { to: '/admin/stats', label: 'Statistiques', icon: BarChart3 },
-];
+import { useAuth } from '../context/AuthContext';
 
 const itemClass = ({ isActive }) =>
   cn(
@@ -28,6 +24,20 @@ const itemClass = ({ isActive }) =>
 
 export default function AdminSidebar() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
+
+  const items = user?.role === 'super_admin'
+    ? [
+        { to: '/admin/dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
+        { to: '/admin/admins', label: 'Suivi admins', icon: Shield },
+      ]
+    : [
+        { to: '/admin/dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
+        { to: '/admin/cars', label: 'Mes voitures', icon: Car },
+        { to: '/admin/add-car', label: 'Ajouter une voiture', icon: PlusCircle },
+        { to: '/admin/stats', label: 'Statistiques', icon: BarChart3 },
+        { to: '/admin/notifications', label: 'Notifications', icon: Bell },
+      ];
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -42,7 +52,6 @@ export default function AdminSidebar() {
 
   return (
     <>
-      {/* Barre mobile */}
       <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90 lg:hidden">
         <span className="text-sm font-semibold text-slate-900 dark:text-white">Espace admin</span>
         <button
@@ -55,7 +64,6 @@ export default function AdminSidebar() {
         </button>
       </div>
 
-      {/* Overlay mobile */}
       {open && (
         <button
           type="button"
@@ -77,7 +85,9 @@ export default function AdminSidebar() {
               <PanelLeftClose className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Admin</p>
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                {user?.role === 'super_admin' ? 'Super admin' : 'Admin'}
+              </p>
               <p className="text-sm font-bold text-slate-900 dark:text-white">LocationTadla</p>
             </div>
           </div>
@@ -101,7 +111,11 @@ export default function AdminSidebar() {
         </nav>
 
         <div className="border-t border-slate-100 p-4 dark:border-slate-800">
-          <p className="text-xs text-slate-500 dark:text-slate-500">Interface style SaaS — navigation rapide</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500">
+            {user?.role === 'super_admin'
+              ? 'Suivi global des admins, blocage et notifications.'
+              : 'Gestion de vos voitures et lecture des notifications.'}
+          </p>
         </div>
       </aside>
     </>

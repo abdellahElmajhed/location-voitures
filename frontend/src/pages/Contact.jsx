@@ -12,18 +12,20 @@ export default function Contact() {
     setErr('');
     try {
       await api.post('/contacts', form);
-      setMsg('Message envoyé avec succès.');
+      setMsg('Votre message a bien ete envoye au super admin.');
       setForm({ nom: '', email: '', message: '' });
     } catch {
-      setErr("Impossible d'envoyer le message. Réessayez plus tard.");
+      setErr("Impossible d'envoyer le message. Reessayez plus tard.");
     }
   };
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
       <div className="text-center">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Contact</h1>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">Une question ? Écrivez-nous, nous vous répondons rapidement.</p>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Contact et reclamations</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
+          Une plainte, un probleme ou une remarque ? Ecrivez directement au super admin.
+        </p>
       </div>
 
       {msg && <div className="alert-success animate-fade-in">{msg}</div>}
@@ -64,14 +66,14 @@ export default function Contact() {
         <div>
           <label className="label-field" htmlFor="c-msg">
             <span className="inline-flex items-center gap-2">
-              <MessageSquare className="h-4 w-4" /> Message
+              <MessageSquare className="h-4 w-4" /> Reclamation / message
             </span>
           </label>
           <textarea
             id="c-msg"
             rows={5}
             className="input-field min-h-[140px] resize-y"
-            placeholder="Votre message…"
+            placeholder="Expliquez votre probleme ou votre remarque..."
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             required
@@ -79,7 +81,7 @@ export default function Contact() {
         </div>
         <button type="submit" className="btn-primary w-full sm:w-auto">
           <Send className="h-4 w-4" />
-          Envoyer
+          Envoyer au super admin
         </button>
       </form>
     </div>

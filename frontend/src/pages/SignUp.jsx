@@ -15,10 +15,10 @@ export default function SignUp() {
     setErr('');
     try {
       await signup(form);
-      setMsg('Compte créé. Redirection vers la connexion…');
+      setMsg('Compte admin cree. Redirection vers la connexion...');
       setTimeout(() => navigate('/login'), 1200);
     } catch (error) {
-      setErr(error.response?.data?.message || "Création du compte impossible.");
+      setErr(error.response?.data?.message || 'Creation du compte impossible.');
     }
   };
 
@@ -28,8 +28,10 @@ export default function SignUp() {
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-800 text-white shadow-lg dark:bg-brand-700">
           <UserPlus className="h-7 w-7" />
         </span>
-        <h1 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">Inscription admin</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Créez un compte pour gérer la flotte</p>
+        <h1 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">Creer un admin</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          Cette page cree un compte admin classique pour gerer les voitures.
+        </p>
       </div>
 
       {msg && <div className="alert-success mb-6">{msg}</div>}
@@ -63,7 +65,7 @@ export default function SignUp() {
           />
         </div>
         <div>
-          <label className="label-field" htmlFor="s-pwd">Mot de passe (min. 6 caractères)</label>
+          <label className="label-field" htmlFor="s-pwd">Mot de passe (min. 6 caracteres)</label>
           <input
             id="s-pwd"
             type="password"
@@ -75,10 +77,10 @@ export default function SignUp() {
           />
         </div>
         <button type="submit" className="btn-primary w-full">
-          Créer le compte
+          Creer le compte admin
         </button>
         <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-          Déjà inscrit ?{' '}
+          Deja inscrit ?{' '}
           <Link to="/login" className="font-semibold text-brand-800 underline-offset-2 hover:underline dark:text-sky-400">
             Connexion
           </Link>

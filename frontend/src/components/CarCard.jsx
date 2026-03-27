@@ -8,7 +8,7 @@ const statusStyles = {
   louee: 'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200',
 };
 
-export default function CarCard({ car, adminView = false, onDelete }) {
+export default function CarCard({ car, adminView = false, showOwner = false, onDelete }) {
   const statut = (car.statut || '').toLowerCase();
   const badgeClass = statusStyles[statut] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
 
@@ -31,7 +31,7 @@ export default function CarCard({ car, adminView = false, onDelete }) {
             badgeClass
           )}
         >
-          {car.statut || '—'}
+          {car.statut || '-'}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
@@ -41,6 +41,11 @@ export default function CarCard({ car, adminView = false, onDelete }) {
             {car.marque} · {car.modele}
             {car.annee ? ` · ${car.annee}` : ''}
           </p>
+          {showOwner && (car.admin_nom || car.admin_email) && (
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Ajoutee par {car.admin_nom || 'Admin'}{car.admin_email ? ` (${car.admin_email})` : ''}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400">
           {car.carburant && (
@@ -69,7 +74,7 @@ export default function CarCard({ car, adminView = false, onDelete }) {
               to={`/cars/${car.id}`}
               className="btn-primary btn-sm shrink-0 transition-transform duration-200 hover:scale-[1.02]"
             >
-              Voir détails
+              Voir details
             </Link>
           ) : (
             <div className="flex flex-wrap justify-end gap-2">

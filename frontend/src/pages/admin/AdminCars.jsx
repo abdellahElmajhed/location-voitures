@@ -8,7 +8,8 @@ import { cn } from '../../lib/utils';
 export default function AdminCars() {
   const [cars, setCars] = useState([]);
 
-  const loadCars = () => api.get('/cars').then((res) => setCars(res.data.data || []));
+  const loadCars = () => api.get('/cars?managed=1').then((res) => setCars(res.data.data || []));
+
   useEffect(() => {
     loadCars();
   }, []);
@@ -24,7 +25,7 @@ export default function AdminCars() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Gestion des voitures</h1>
-          <p className="mt-1 text-slate-600 dark:text-slate-400">Tableau détaillé et cartes sur mobile</p>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">Tableau detaille et cartes sur mobile.</p>
         </div>
         <Link to="/admin/add-car" className="btn-primary inline-flex items-center gap-2 self-start">
           <PlusCircle className="h-4 w-4" />
@@ -44,8 +45,8 @@ export default function AdminCars() {
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/80">
                 <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Image</th>
-                <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Véhicule</th>
-                <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Marque / Modèle</th>
+                <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Vehicule</th>
+                <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Marque / Modele</th>
                 <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Prix / jour</th>
                 <th className="px-4 py-3 font-semibold text-slate-700 dark:text-slate-200">Statut</th>
                 <th className="px-4 py-3 text-right font-semibold text-slate-700 dark:text-slate-200">Actions</th>
@@ -102,7 +103,7 @@ export default function AdminCars() {
           </table>
         </div>
         {cars.length === 0 && (
-          <p className="p-8 text-center text-slate-500 dark:text-slate-400">Aucune voiture enregistrée.</p>
+          <p className="p-8 text-center text-slate-500 dark:text-slate-400">Aucune voiture enregistree.</p>
         )}
       </div>
     </section>

@@ -14,6 +14,8 @@ import AddCar from './pages/admin/AddCar';
 import EditCar from './pages/admin/EditCar';
 import AdminCars from './pages/admin/AdminCars';
 import Stats from './pages/admin/Stats';
+import Admins from './pages/admin/Admins';
+import Notifications from './pages/admin/Notifications';
 import AdminSidebar from './components/AdminSidebar';
 
 function PublicLayout({ children }) {
@@ -63,7 +65,7 @@ function App() {
       <Route
         path="/admin/cars"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={['admin']}>
             <AdminLayout><AdminCars /></AdminLayout>
           </ProtectedRoute>
         }
@@ -71,7 +73,7 @@ function App() {
       <Route
         path="/admin/add-car"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={['admin']}>
             <AdminLayout><AddCar /></AdminLayout>
           </ProtectedRoute>
         }
@@ -79,7 +81,7 @@ function App() {
       <Route
         path="/admin/edit-car/:id"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={['admin']}>
             <AdminLayout><EditCar /></AdminLayout>
           </ProtectedRoute>
         }
@@ -87,8 +89,24 @@ function App() {
       <Route
         path="/admin/stats"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute roles={['admin']}>
             <AdminLayout><Stats /></AdminLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/admins"
+        element={
+          <ProtectedRoute roles={['super_admin']}>
+            <AdminLayout><Admins /></AdminLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/notifications"
+        element={
+          <ProtectedRoute roles={['admin']}>
+            <AdminLayout><Notifications /></AdminLayout>
           </ProtectedRoute>
         }
       />

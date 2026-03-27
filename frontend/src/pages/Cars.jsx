@@ -8,7 +8,7 @@ const initialFilters = {
   modele: '',
   carburant: '',
   transmission: '',
-  statut: 'disponible',
+  statut: '',
   maxPrix: '',
 };
 
@@ -39,7 +39,7 @@ export default function Cars() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Nos voitures</h1>
         <p className="mt-2 text-slate-600 dark:text-slate-400">
-          Filtrez en temps réel par marque, modèle, prix, carburant et disponibilité.
+          Toutes les voitures restent visibles, meme quand elles sont indisponibles.
         </p>
       </div>
 
@@ -60,7 +60,7 @@ export default function Cars() {
             />
           </div>
           <div>
-            <label className="label-field" htmlFor="f-modele">Modèle</label>
+            <label className="label-field" htmlFor="f-modele">Modele</label>
             <input
               id="f-modele"
               className="input-field"
@@ -93,7 +93,7 @@ export default function Cars() {
               <option value="Essence">Essence</option>
               <option value="Diesel">Diesel</option>
               <option value="Hybride">Hybride</option>
-              <option value="Electrique">Électrique</option>
+              <option value="Electrique">Electrique</option>
             </select>
           </div>
           <div>
@@ -110,7 +110,7 @@ export default function Cars() {
             </select>
           </div>
           <div>
-            <label className="label-field" htmlFor="f-statut">Disponibilité</label>
+            <label className="label-field" htmlFor="f-statut">Disponibilite</label>
             <select
               id="f-statut"
               className="input-field"
@@ -120,24 +120,24 @@ export default function Cars() {
               <option value="">Tous les statuts</option>
               <option value="disponible">Disponible</option>
               <option value="indisponible">Indisponible</option>
-              <option value="louee">Louée</option>
+              <option value="louee">Louee</option>
             </select>
           </div>
         </div>
       </div>
 
       <p className="text-sm text-slate-500 dark:text-slate-400">
-        {filteredCars.length} véhicule{filteredCars.length !== 1 ? 's' : ''} correspondant aux critères
+        {filteredCars.length} vehicule{filteredCars.length !== 1 ? 's' : ''} correspondant aux criteres
       </p>
 
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {filteredCars.map((car) => (
-          <CarCard key={car.id} car={car} />
+          <CarCard key={car.id} car={car} showOwner />
         ))}
       </div>
       {filteredCars.length === 0 && (
         <p className="rounded-2xl border border-dashed border-slate-300 py-12 text-center text-slate-500 dark:border-slate-700 dark:text-slate-400">
-          Aucun véhicule ne correspond à ces filtres.
+          Aucun vehicule ne correspond a ces criteres.
         </p>
       )}
     </div>
