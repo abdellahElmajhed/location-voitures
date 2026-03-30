@@ -15,8 +15,7 @@ Application web de location de voitures permettant aux utilisateurs de consulter
 - Gestion des clients
 - Dashboard admin
 
-## 📸 Screenshots
-(حط هنا تصاور المشروع ديالك)
 
-## 👨‍💻 Auteur
-Abdellah Elmajhed
+
+
+## 👨‍💻 AuteurAbdellah Elmajhed
